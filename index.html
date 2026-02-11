@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ffd6e8, #ffe6f2);
+    overflow: hidden;
+    height: 100vh;
+}
+
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 0.7; }
+    100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+}
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.6s ease;
+}
+
+.container {
+    background: #fff0f6;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 400px;
+}
+
+h1 {
+    color: #ff4d94;
+}
+
+button {
+    padding: 12px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    background: #ff99cc;
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff66b3;
+}
+
+input {
+    padding: 10px;
+    margin: 10px 0;
+    width: 90%;
+    border-radius: 15px;
+    border: 1px solid #ffb3d9;
+    text-align: center;
+}
+
+#result {
+    font-size: 20px;
+    margin-top: 15px;
+    color: #cc0066;
+    font-weight: bold;
+}
+
+.finalMessage {
+    font-size: 22px;
+    color: #ff3385;
+    margin-top: 20px;
+    animation: fadeIn 2s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+#page1 { transform: translateX(0); }
+#page2 { transform: translateX(100%); }
+</style>
+</head>
+
+<body>
+
+<!-- Page 1 -->
+<div class="page" id="page1">
+    <div class="container">
+        <h1>Patient need an answer ASAP 🤒</h1>
+        <button onclick="goToMovies()">Yes (wow) </button>
+        <button id="noBtn">No (bkl) </button>
+    </div>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="page2">
+    <div class="container">
+        <h1>Pick Our Movie 🎬</h1>
+        <input type="text" id="movie1" placeholder="Your movie 1">
+        <input type="text" id="movie2" placeholder="Your movie 2">
+        <br>
+        <button onclick="startDraw()">Start Lucky Draw 🎉</button>
+        <div id="result"></div>
+        <div id="finalMsg"></div>
+    </div>
+</div>
+
+<script>
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 500);
+
+// Slide page
+function goToMovies() {
+    document.getElementById("page1").style.transform = "translateX(-100%)";
+    document.getElementById("page2").style.transform = "translateX(0)";
+}
+
+// No button runs away
+const noBtn = document.getElementById("noBtn");
+function moveButton() {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+// Lucky draw
+function startDraw() {
+    const m1 = document.getElementById("movie1").value;
+    const m2 = document.getElementById("movie2").value;
+
+    if (!m1 || !m2) {
+        alert("Enter both movies please 💕");
+        return;
+    }
+
+    const hardcoded = ["crazy stupid love 💌", "Harry Potter 🧙"];
+    const allMovies = [m1, m2, ...hardcoded];
+
+    let count = 0;
+    const result = document.getElementById("result");
+    const finalMsg = document.getElementById("finalMsg");
+
+    const spin = setInterval(() => {
+        const random = allMovies[Math.floor(Math.random() * allMovies.length)];
+        result.innerHTML = "Spinning... 🎲<br>" + random;
+        count++;
+
+        if (count > 20) {
+            clearInterval(spin);
+            const final = allMovies[Math.floor(Math.random() * allMovies.length)];
+            result.innerHTML = "Tonight's Movie Is... 🍿<br><br>" + final;
+
+            setTimeout(() => {
+                finalMsg.innerHTML = `
+                <div class="finalMessage">
+                14th Feb get your ass & eyes ready for<br><br>
+                GarliCinema Night 🍝<br><br>
+                Happy Valentine’s Day ♥️️
+                </div>
+                `;
+            }, 2000);
+        }
+    }, 120);
+}
+</script>
+
+</body>
+</html>
